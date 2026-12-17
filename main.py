@@ -1,12 +1,12 @@
 import os
+from pathlib import Path
 
-line = (
-    "It works on my machine, so my machine lives in rack 4 now, "
-    "lid taped open, sticky note on the screen: DO NOT CLOSE. "
-    "Production sleeps when it does."
-)
+LINE = 'Production now runs on my 2019 laptop under the desk because it "works on my machine," and the entire disaster-recovery plan is a sticky note that says DO NOT REBOOT, GREG.'
 
-out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(out_dir, exist_ok=True)
-with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-    f.write(line + "\n")
+def main():
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
